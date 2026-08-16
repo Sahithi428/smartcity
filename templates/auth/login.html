@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Login — SmartCity{% endblock %}
+{% block content %}<div class="auth-page"><div class="auth-card"><span class="eyebrow">WELCOME BACK</span><h1>Sign in to SmartCity</h1><p class="muted-text">Manage your civic reports from one place.</p>
+<form method="post" class="form"><label>Email<input type="email" name="email" required autocomplete="email"></label><label>Password<input type="password" name="password" required></label><button class="btn btn-primary btn-block">Sign In</button></form>
+<div class="demo"><b>Demo accounts</b><br>Admin: admin@smartcity.local / Admin@123<br>Officer: officer@smartcity.local / Officer@123</div>
+<p class="center">New here? <a href="{{url_for('register')}}">Create an account</a></p></div></div>{% endblock %}

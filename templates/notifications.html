@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block title %}Notifications — SmartCity{% endblock %}
+{% block content %}<div class="dashboard"><div class="page-title"><span class="eyebrow">UPDATES</span><h1>Notifications</h1></div><div class="notification-list">{% for n in notifications %}<div class="notification"><div class="notification-icon">●</div><div><b>{{n.title}}</b><p>{{n.message}}</p><small>{{n.created_at.strftime('%d %b %Y, %I:%M %p')}}</small></div></div>{% else %}<div class="panel empty">You're all caught up.</div>{% endfor %}</div></div>{% endblock %}

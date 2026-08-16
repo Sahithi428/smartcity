@@ -1,0 +1,31 @@
+{% extends "base.html" %}{% block title %}SmartCity — Better Cities, Together{% endblock %}
+{% block content %}
+<section class="hero">
+<div class="hero-copy">
+<span class="eyebrow">CIVIC TECHNOLOGY PLATFORM</span>
+<h1>Turn city problems into <span>smart action.</span></h1>
+<p>Report potholes, garbage, water leaks and public infrastructure issues. Track every update from submission to resolution.</p>
+<div class="hero-actions"><a class="btn btn-primary btn-lg" href="{{ url_for('register') }}">Report an Issue →</a><a class="btn btn-ghost btn-lg" href="{{ url_for('login') }}">Explore Dashboard</a></div>
+<div class="trust"><span>● Real-time tracking</span><span>● GPS-enabled reports</span><span>● Data-driven decisions</span></div>
+</div>
+<div class="hero-card">
+<div class="mini-map"><div class="map-dot d1"></div><div class="map-dot d2"></div><div class="map-dot d3"></div><div class="map-dot d4"></div><div class="map-label">CITY OPERATIONS MAP</div></div>
+<div class="hero-card-row"><div><b>{{ stats.total or 0 }}</b><small>Total reports</small></div><div><b>{{ stats.resolved or 0 }}</b><small>Resolved</small></div><div><b>{{ stats.active or 0 }}</b><small>Active</small></div></div>
+</div>
+</section>
+<section class="section">
+<div class="section-head"><div><span class="eyebrow">HOW IT WORKS</span><h2>One platform. Every civic issue.</h2></div></div>
+<div class="grid-4">
+<div class="feature"><i>01</i><h3>Report</h3><p>Submit a problem with photos, description and location.</p></div>
+<div class="feature"><i>02</i><h3>Analyze</h3><p>Smart rules suggest category, department and priority.</p></div>
+<div class="feature"><i>03</i><h3>Resolve</h3><p>Authorities assign officers and track progress.</p></div>
+<div class="feature"><i>04</i><h3>Verify</h3><p>Citizens review resolution and provide feedback.</p></div>
+</div>
+</section>
+<section class="section muted"><div class="section-head"><div><span class="eyebrow">SERVICES</span><h2>Built around real city needs.</h2></div></div>
+<div class="grid-5">
+{% for x in [('🗑️','Sanitation'),('🕳️','Roads'),('💡','Electricity'),('🚰','Water'),('🏗️','Public Works')] %}
+<div class="service"><span>{{x[0]}}</span><h3>{{x[1]}}</h3><p>Report and track related issues.</p></div>
+{% endfor %}
+</div></section>
+{% endblock %}

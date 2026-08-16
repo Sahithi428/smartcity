@@ -1,0 +1,2 @@
+function toggleTheme(){const h=document.documentElement;const next=h.getAttribute("data-theme")==="dark"?"light":"dark";h.setAttribute("data-theme",next);localStorage.setItem("theme",next)}
+(function(){const t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);setTimeout(()=>document.querySelectorAll(".flash").forEach(x=>{x.style.transition="opacity .4s";x.style.opacity="0";setTimeout(()=>x.remove(),4500)}),1000)})();

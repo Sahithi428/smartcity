@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}Admin Dashboard — SmartCity{% endblock %}
+{% block content %}<div class="dashboard"><div class="dash-head"><div><span class="eyebrow">CITY OPERATIONS</span><h1>Admin dashboard</h1><p>Monitor civic issues and department performance.</p></div><a class="btn btn-primary" href="{{url_for('complaints')}}">Manage complaints →</a></div>
+<div class="stats-grid"><div class="stat"><small>Total reports</small><b>{{stats.total or 0}}</b></div><div class="stat"><small>Submitted</small><b>{{stats.submitted or 0}}</b></div><div class="stat"><small>In progress</small><b>{{stats.progress or 0}}</b></div><div class="stat"><small>Resolved</small><b>{{stats.resolved or 0}}</b></div><div class="stat urgent"><small>High/Critical</small><b>{{stats.urgent or 0}}</b></div></div>
+<div class="chart-grid"><div class="panel"><h2>Complaints by category</h2><canvas id="catChart"></canvas></div><div class="panel"><h2>Status distribution</h2><canvas id="statusChart"></canvas></div></div>
+<div class="panel"><div class="panel-head"><h2>Recent activity</h2><a href="{{url_for('complaints')}}">View all →</a></div><div class="table-wrap"><table><thead><tr><th>ID</th><th>Citizen</th><th>Issue</th><th>Department</th><th>Priority</th><th>Status</th></tr></thead><tbody>{% for c in recent %}<tr><td><a href="{{url_for('complaint_detail',complaint_id=c.id)}}">#{{c.id}}</a></td><td>{{c.citizen}}</td><td>{{c.title}}</td><td>{{c.department or '—'}}</td><td><span class="pill {{c.priority|lower}}">{{c.priority}}</span></td><td>{{c.status}}</td></tr>{% endfor %}</tbody></table></div></div>
+<div class="panel"><h2>City complaint map</h2><div id="admin-map" class="map tall"></div></div></div>{% endblock %}
+{% block scripts %}<script>
+fetch('{{url_for("api_analytics")}}').then(r=>r.json()).then(d=>{
+new Chart(document.getElementById('catChart'),{type:'doughnut',data:{labels:d.categories.map(x=>x.label),datasets:[{data:d.categories.map(x=>x.value)}]},options:{responsive:true}});
+new Chart(document.getElementById('statusChart'),{type:'bar',data:{labels:d.statuses.map(x=>x.label),datasets:[{label:'Complaints',data:d.statuses.map(x=>x.value)}]},options:{responsive:true,plugins:{legend:{display:false}}}});
+});
+const am=L.map('admin-map').setView([16.3067,80.4365],12);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(am);
+fetch('{{url_for("api_map")}}').then(r=>r.json()).then(rows=>rows.forEach(c=>{L.marker([c.latitude,c.longitude]).addTo(am).bindPopup(`<b>#${c.id} ${c.title}</b><br>${c.category}<br>${c.priority} · ${c.status}`)}));
+</script>{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% block title %}Report Issue — SmartCity{% endblock %}
+{% block content %}<div class="form-page"><div class="page-title"><span class="eyebrow">NEW REPORT</span><h1>Report a civic issue</h1><p>Give authorities enough detail to act quickly.</p></div>
+<form method="post" enctype="multipart/form-data" class="panel form">
+<div class="form-grid"><label>Issue title<input name="title" required maxlength="200" placeholder="e.g. Large pothole near college gate"></label>
+<label>Category<select name="category"><option value="">Auto-detect</option><option>Garbage</option><option>Roads</option><option>Electricity</option><option>Water</option><option>Public Works</option></select></label></div>
+<label>Description<textarea name="description" rows="6" required placeholder="Describe what happened, severity and nearby landmarks..."></textarea></label>
+<div class="form-grid"><label>Address<input name="address" placeholder="Street / landmark / area"></label><div><label>Evidence photos</label><input type="file" name="images" accept="image/png,image/jpeg,image/webp" multiple></div></div>
+<div class="location-box"><div><div><b>Location</b><p class="muted-text">Use your current GPS location or enter coordinates.</p></div><button type="button" class="btn btn-outline" onclick="getLocation()">📍 Detect my location</button></div>
+<div class="form-grid"><label>Latitude<input id="latitude" name="latitude" placeholder="e.g. 16.3067"></label><label>Longitude<input id="longitude" name="longitude" placeholder="e.g. 80.4365"></label></div></div>
+<div id="report-map" class="map"></div>
+<div class="form-actions"><a class="btn btn-ghost" href="{{url_for('dashboard')}}">Cancel</a><button class="btn btn-primary btn-lg">Submit Complaint →</button></div>
+</form></div>{% endblock %}
+{% block scripts %}<script>
+let map=L.map('report-map').setView([16.3067,80.4365],12);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(map);
+let marker;
+map.on('click',e=>setPoint(e.latlng.lat,e.latlng.lng));
+function setPoint(lat,lng){document.getElementById('latitude').value=lat.toFixed(8);document.getElementById('longitude').value=lng.toFixed(8);if(marker)map.removeLayer(marker);marker=L.marker([lat,lng]).addTo(map);}
+function getLocation(){if(!navigator.geolocation)return alert('Geolocation is not supported.');navigator.geolocation.getCurrentPosition(p=>{setPoint(p.coords.latitude,p.coords.longitude);map.setView([p.coords.latitude,p.coords.longitude],16)},()=>alert('Unable to access location.'))}
+</script>{% endblock %}

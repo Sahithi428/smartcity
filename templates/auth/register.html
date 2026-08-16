@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Register — SmartCity{% endblock %}
+{% block content %}<div class="auth-page"><div class="auth-card"><span class="eyebrow">JOIN THE CITY</span><h1>Create your account</h1><p class="muted-text">Become part of a smarter civic community.</p>
+<form method="post" class="form"><label>Full name<input name="name" required maxlength="100"></label><label>Email<input type="email" name="email" required></label><label>Phone<input name="phone" maxlength="30"></label><label>Password<input type="password" name="password" required minlength="8"></label><label>Confirm password<input type="password" name="confirm_password" required minlength="8"></label><button class="btn btn-primary btn-block">Create Account</button></form>
+<p class="center">Already registered? <a href="{{url_for('login')}}">Sign in</a></p></div></div>{% endblock %}
